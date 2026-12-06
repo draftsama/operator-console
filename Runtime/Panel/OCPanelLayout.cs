@@ -47,7 +47,7 @@ namespace OperatorConsole
         private float _fontSize = 20f;
 
         [SerializeField, Tooltip("Fixed uses Panel Size, Anchor and Offset; Full Screen stretches the panel over the whole screen.")]
-        private OCPanelSizeMode _sizeMode = OCPanelSizeMode.Fixed;
+        private OCPanelSizeMode _sizeMode = OCPanelSizeMode.FullScreen;
 
         [SerializeField, Tooltip("Gap between the screen edges and a Full Screen panel.")]
         private float _fullScreenPadding;

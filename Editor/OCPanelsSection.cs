@@ -160,7 +160,8 @@ namespace OperatorConsole.Editor
             var opening = Section(card.Foldout, "Opening");
             opening.Add(Field(definition, "_startVisible", "Start Visible", "Show the panel as soon as it is created."));
             var hotkey = Field(definition, "_hotkeyEnabled", "Hotkey", null);
-            var toggleKey = Field(definition, "_toggleKey", "Toggle Key", null);
+            var toggleKey = OCKeyField.Bound(definition.FindPropertyRelative("_toggleKey"), "Toggle Key",
+                "The key that opens and closes the panel. Pick it from the list (type to search), or press Press key… and then the key.");
             opening.Add(hotkey);
             opening.Add(toggleKey);
             EnableWith(opening, definition.FindPropertyRelative("_hotkeyEnabled"), toggleKey);

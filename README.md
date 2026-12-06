@@ -263,7 +263,7 @@ open panel immediately.
 - **Label Width**, **Row Height**, **Row Spacing**, **Font Size** — row metrics; the font size applies to
   every text in a row.
 - **Size Mode** — `Fixed` uses Panel Size, Anchor and Offset; `Full Screen` stretches the panel over the
-  whole screen, inset by **Full Screen Padding**.
+  whole screen, inset by **Full Screen Padding**. New Panel Definitions start in `Full Screen`.
 - **Panel Size**, **Anchor** (Center, Left, Right, Top, Bottom, or a corner), **Offset** — where the panel
   sits on screen in `Fixed` mode. Anchor sets both the anchor and the pivot; Offset is relative to it.
 - **Background Color** — the panel's background.

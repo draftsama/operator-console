@@ -7,6 +7,9 @@ using UnityEngine.UIElements;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
+#if OC_UGUI
+using UnityEngine.EventSystems;
+#endif
 
 namespace OperatorConsole
 {
@@ -221,7 +224,7 @@ namespace OperatorConsole
             if (_definition == null) return;
             _lockScreen?.Tick();
 
-            if (Definition.HotkeyEnabled && _editingField == null && HotkeyPressed()) Toggle();
+            if (Definition.HotkeyEnabled && _editingField == null && !IsUGuiTextInputFocused() && HotkeyPressed()) Toggle();
 
             var cornerTap = Definition.CornerTap;
             if (cornerTap.Enabled && TryGetPointerPress(out var position))
@@ -266,6 +269,18 @@ namespace OperatorConsole
             return _hasInputSystemToggleKey && Keyboard.current != null && Keyboard.current[_inputSystemToggleKey].wasPressedThisFrame;
 #elif ENABLE_LEGACY_INPUT_MANAGER
             return Input.GetKeyDown(toggleKey);
+#else
+            return false;
+#endif
+        }
+
+        private static bool IsUGuiTextInputFocused()
+        {
+#if OC_UGUI
+            var selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            if (selected == null) return false;
+            if (selected.TryGetComponent<TMPro.TMP_InputField>(out var tmp) && tmp.isFocused) return true;
+            return selected.TryGetComponent<UnityEngine.UI.InputField>(out var legacy) && legacy.isFocused;
 #else
             return false;
 #endif

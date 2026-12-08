@@ -240,6 +240,8 @@ An operator opens the panel by hand with its **Open Triggers**, set on its Panel
 
 - **Hotkey** + **Toggle Key** — the key opens and closes the panel. Pick the key from the list,
   which holds only keyboard keys and searches as you type, or click **Press key…** and press it.
+  The key does nothing while a text field has focus: one of the panel's own, or a uGUI
+  `TMP_InputField` or `InputField` when the uGUI package is installed.
 - **Corner Tap** — tapping (or clicking) one screen **Corner** **Tap Count** times, each within
   **Max Interval** seconds of the last, opens the panel. The zone is a square whose side is **Size
   Percent** of the screen's shorter side. It only opens; close the panel with Close or the hotkey.
